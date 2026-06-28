@@ -1,0 +1,11 @@
+channel,metric,value
+__all__,prior_ace_mean,0.08
+__all__,prior_ace_std,0.018
+__all__,prior_center_nmae_mean,0.18
+__all__,prior_center_nmae_std,0.028
+__all__,sample_crps_norm_mean,0.27
+__all__,sample_crps_norm_std,0.038
+__all__,sample_winkler_norm_mean,0.36
+__all__,sample_winkler_norm_std,0.047
+__all__,prior_coverage_error_micro,0.045
+__all__,sample_coverage_error_micro,0.062
