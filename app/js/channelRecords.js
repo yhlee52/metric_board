@@ -19,6 +19,7 @@ export async function loadChannelRecordsForRuns(runs) {
           records.push({
             ...record,
             runId: run.runId,
+            step: run.step,
             version: run.version,
             rawDate: run.rawDate,
             date: run.date,

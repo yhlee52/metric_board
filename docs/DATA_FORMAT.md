@@ -12,10 +12,10 @@ Expected shape:
 
 ```json
 {
-  "generatedAt": "2026-06-28T12:00:00+09:00",
+  "generatedAt": "2026-06-29T10:00:00+09:00",
   "files": [
-    "ver2.3.0_20260628_summary.csv",
-    "ver2.3.0_20260628_channel.csv"
+    "eval_ver2.3.1_20260628_summary.csv",
+    "eval_ver2.3.1_20260628_channel.csv"
   ]
 }
 ```
@@ -27,26 +27,26 @@ Only files listed in `files` are fetched.
 File names must follow:
 
 ```text
-{version}_{yyyymmdd}_{summary|channel}.csv
+{step}_{version}_{yyyymmdd}_{summary|channel}.csv
 ```
 
 Examples:
 
 ```text
-ver2.3.0_20260628_summary.csv
-ver2.3.0_20260628_channel.csv
+eval_ver2.3.1_20260628_summary.csv
+eval_ver2.3.1_20260628_channel.csv
 ```
 
-Summary and channel files with the same version and date are grouped into one run:
+Summary and channel files with the same step, version, and date are grouped into one run:
 
 ```text
-{version}__{yyyy-mm-dd}
+{step}__{version}__{yyyy-mm-dd}
 ```
 
 Example:
 
 ```text
-ver2.3.0__2026-06-28
+eval__ver2.3.1__2026-06-28
 ```
 
 ## CSV Columns
@@ -74,6 +74,10 @@ __all__,prior_coverage_error_micro,0.05
 ```
 
 Default visible summary metrics:
+
+The first screen shows the hard-coded preferred summary metrics from `app/js/config.js`. Use `Expand metrics` in the UI to show the other default-visible metrics.
+
+Default-visible metric rules:
 
 - `prior`: metrics ending with `_mean`
 - `sample`: metrics ending with `_mean`

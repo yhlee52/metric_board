@@ -18,6 +18,7 @@ export async function loadSummaryRecords(runs) {
               records.push({
                 ...record,
                 runId: run.runId,
+                step: run.step,
                 version: run.version,
                 rawDate: run.rawDate,
                 date: run.date,
@@ -46,7 +47,9 @@ export function groupSummaryByMetric(records) {
   return [...byMetric.entries()]
     .map(([metric, metricRecords]) => ({
       metric,
-      records: metricRecords.sort((a, b) => a.date.localeCompare(b.date) || a.version.localeCompare(b.version)),
+      records: metricRecords.sort(
+        (a, b) => a.date.localeCompare(b.date) || a.step.localeCompare(b.step) || a.version.localeCompare(b.version),
+      ),
     }))
     .sort((a, b) => a.metric.localeCompare(b.metric));
 }

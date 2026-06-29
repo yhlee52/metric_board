@@ -1,0 +1,15 @@
+channel,metric,value
+__all__,prior_ace_mean,0.0935
+__all__,prior_ace_std,0.0228
+__all__,prior_center_nmae_mean,0.1904
+__all__,prior_center_nmae_std,0.0327
+__all__,prior_bias_mean,0.0541
+__all__,prior_bias_std,0.0148
+__all__,sample_crps_norm_mean,0.2869
+__all__,sample_crps_norm_std,0.0425
+__all__,sample_winkler_norm_mean,0.3567
+__all__,sample_winkler_norm_std,0.0498
+__all__,sample_pinball_loss_mean,0.1319
+__all__,sample_pinball_loss_std,0.0201
+__all__,prior_coverage_error_micro,0.0572
+__all__,sample_coverage_error_micro,0.0735

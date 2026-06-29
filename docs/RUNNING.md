@@ -1,5 +1,11 @@
 # Running PGCD Metrics Leaderboard
 
+The server command is unchanged by the STEP/version filter work. Start the same static Python server, then make sure the metrics directory contains a `manifest.json` whose file names follow:
+
+```text
+{step}_{version}_{yyyymmdd}_{summary|channel}.csv
+```
+
 ## Local Test
 
 Run from the project root:
@@ -44,6 +50,15 @@ The browser still requests:
 ```
 
 The server maps those requests to the directory passed by `--metrics-dir`.
+
+The external directory should contain the manifest and CSV files directly:
+
+```text
+/data/pgcd-metrics/
+  manifest.json
+  eval_ver2.3.1_20260628_summary.csv
+  eval_ver2.3.1_20260628_channel.csv
+```
 
 ## Optional Environment Setup
 

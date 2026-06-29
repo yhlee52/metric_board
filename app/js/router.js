@@ -18,24 +18,29 @@ export function navigate(path, params = {}) {
 
 export function readSummaryFilters(route, bounds) {
   const params = route.params;
+  const versions = splitParam(params.get("versions"));
   return {
     tab: params.get("tab") || DEFAULT_TAB,
-    version: params.get("version") || "",
+    steps: splitParam(params.get("steps")),
+    versions: versions.length ? versions : splitParam(params.get("version")),
     startDate: params.get("startDate") || bounds.min || "",
     endDate: params.get("endDate") || bounds.max || "",
     runIds: splitParam(params.get("runIds")),
     search: params.get("search") || "",
+    allMetrics: params.get("allMetrics") === "1",
   };
 }
 
 export function writeSummaryFilters(filters) {
   navigate("/summary", {
     tab: filters.tab,
-    version: filters.version,
+    steps: filters.steps,
+    versions: filters.versions,
     startDate: filters.startDate,
     endDate: filters.endDate,
     runIds: filters.runIds,
     search: filters.search,
+    allMetrics: filters.allMetrics ? "1" : "",
   });
 }
 

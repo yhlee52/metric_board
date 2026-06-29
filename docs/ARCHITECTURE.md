@@ -53,7 +53,7 @@ Responsibilities:
 ## Browser Flow
 
 1. Load `/pgcd-metrics/manifest.json`
-2. Parse file names into version, date, type, and run ID
+2. Parse file names into step, version, date, type, and run ID
 3. Load summary CSV files listed in the manifest
 4. Render summary metric tabs, filters, charts, and tables
 5. Navigate through hash routes such as `#/summary`
@@ -69,7 +69,7 @@ Examples:
 
 ```text
 http://localhost:8080/#/summary
-http://localhost:8080/#/channel-detail?summaryMetric=prior_ace_mean&metric=prior_ace&runIds=ver2.3.0__2026-06-28
+http://localhost:8080/#/channel-detail?summaryMetric=prior_ace_mean&metric=prior_ace&runIds=eval__ver2.3.1__2026-06-28
 ```
 
 ## Diagnostics

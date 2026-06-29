@@ -1,8 +1,6 @@
 export function formatNumber(value) {
   if (value === null || value === undefined || Number.isNaN(value)) return "-";
-  const absolute = Math.abs(value);
-  if (absolute !== 0 && absolute < 0.001) return value.toExponential(2);
-  return new Intl.NumberFormat("en-US", { maximumFractionDigits: 6 }).format(value);
+  return new Intl.NumberFormat("en-US", { maximumFractionDigits: 3 }).format(value);
 }
 
 export function formatDateTime(value) {
@@ -13,7 +11,7 @@ export function formatDateTime(value) {
 }
 
 export function runLabel(run) {
-  return `${run.version} / ${run.date}`;
+  return `${run.step} / ${run.version} / ${run.date}`;
 }
 
 export function metricLabel(metric) {

@@ -1,3 +1,5 @@
+import { PREFERRED_SUMMARY_METRICS } from "./config.js";
+
 export function classifyMetric(metric) {
   if (metric.endsWith("micro")) return "micro";
   if (metric.startsWith("prior")) return "prior";
@@ -17,6 +19,10 @@ export function isDefaultVisibleMetric(metric) {
   if (group === "micro") return true;
   if (group === "prior" || group === "sample") return metric.endsWith("_mean");
   return false;
+}
+
+export function isPreferredSummaryMetric(metric) {
+  return PREFERRED_SUMMARY_METRICS.includes(metric);
 }
 
 export function toChannelMetricName(summaryMetric) {
